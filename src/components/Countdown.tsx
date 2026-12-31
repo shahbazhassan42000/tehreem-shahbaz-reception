@@ -28,7 +28,7 @@ export function Countdown() {
 
   return (
     <div className="countdown" role="timer" aria-live="off">
-      <p className="countdown-title">Until we celebrate together, insha’Allah</p>
+      <p className="countdown-title">begins in</p>
       <dl>
         {units.map(([unit, value]) => (
           <div key={unit}>

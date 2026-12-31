@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { invite } from "@/lib/invite";
 import { AddToCalendar } from "./AddToCalendar";
-import { Countdown } from "./Countdown";
 import { Lanterns } from "./Lanterns";
 import { Palace } from "./Palace";
 import { Petals } from "./Petals";
@@ -73,38 +72,8 @@ export function Invitation() {
 
       {/* Out of reach of the keyboard until the doors open. */}
       <div inert={!opened}>
-        <section className="families" aria-label="Invitation">
-          <p className="bismillah" lang="ar" dir="rtl">
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-          </p>
-          <p className="families-lead">
-            With the blessings of Allah, our families invite you to join us at the walima of
-          </p>
-          <div className="couple-names">
-            <div>
-              <h2>{invite.groom.name}</h2>
-              <p>son of {invite.groom.father}</p>
-            </div>
-            <span className="ampersand" aria-label="and">
-              &amp;
-            </span>
-            <div>
-              <h2>{invite.bride.fullName}</h2>
-              <p>daughter of {invite.bride.father}</p>
-            </div>
-          </div>
-          <figure className="ayah">
-            <p lang="ar" dir="rtl">
-              وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
-            </p>
-            <blockquote>And He placed between you affection and mercy.</blockquote>
-            <figcaption>Surah Ar-Rum, 30:21</figcaption>
-          </figure>
-        </section>
-
         <section className="evening" aria-label="Day, time and place">
           <Lanterns />
-          <Countdown />
         </section>
 
         <section className="closing">
