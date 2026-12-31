@@ -1,0 +1,749 @@
+:root {
+  --marble: #fbf0e4;
+  --blush: #f3c9b4;
+  --lacquer: #8f4552;
+  --wine: #6b2839;
+  --plum: #3d2140;
+  --gold: #e8c583;
+
+  --script: var(--font-script), cursive;
+  --text: var(--font-text), "Times New Roman", serif;
+  --arabic: var(--font-arabic), "Amiri", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--plum);
+  /* No scrollbar, so the painting does not jump sideways when the doors unlock the page. */
+  scrollbar-width: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Lock only <html>. Locking <body> too would make it a scroll box of its own. */
+html.is-locked {
+  overflow: hidden;
+}
+
+html.is-locked .palace-view {
+  touch-action: none;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--marble);
+  font: 1.25rem/1.5 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-block;
+  min-height: 52px;
+  padding: 0.75rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--marble);
+  color: var(--wine);
+  font: 1.25rem/1.4 var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.button:hover {
+  background: #fff;
+}
+
+.button-quiet {
+  background: none;
+  color: var(--marble);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.button-quiet:hover {
+  background: rgb(232 197 131 / 0.16);
+}
+
+/* The palace. The painting always covers the whole screen: --ar is the shape of
+   the artwork, and the stage is the smallest box of that shape that fills the view. */
+
+.palace {
+  --ar: 1.7708;
+  --zoom: 1.12;
+  --couple-h: 47svh;
+  --couple-b: 10.5svh;
+  --sky-top: 15.5svh;
+  --name: 8.8svh;
+  --line: max(1rem, 2.5svh);
+  position: relative;
+  height: 210svh;
+  color: var(--wine);
+}
+
+.palace-view {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--blush);
+}
+
+.stage {
+  --w: max(100vw, 100svh * var(--ar) * var(--zoom));
+  position: absolute;
+  top: calc(50% - var(--w) / var(--ar) / 2);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  height: calc(var(--w) / var(--ar));
+  transform-origin: 50% 58%;
+}
+
+.stage-painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.doors {
+  position: absolute;
+  top: 43%;
+  left: 36%;
+  width: 28%;
+  height: 37%;
+  perspective: 70vh;
+}
+
+.door {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  background: url(/images/door.webp) 0 0 / 100% 100%;
+  will-change: transform;
+}
+
+.door-left {
+  left: 0;
+  transform-origin: 0 50%;
+  background: none;
+}
+
+/* The art has its handle on the left, so the left leaf is mirrored. */
+.door-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/images/door.webp) 0 0 / 100% 100%;
+  scale: -1 1;
+}
+
+.door-right {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+.couple {
+  position: absolute;
+  bottom: var(--couple-b);
+  left: 50%;
+  height: var(--couple-h);
+  aspect-ratio: 1100 / 1660;
+  translate: -50%;
+  transform-origin: 50% 100%;
+}
+
+.couple::before {
+  content: "";
+  position: absolute;
+  inset: auto -4% -2.5% 2%;
+  height: 7%;
+  border-radius: 50%;
+  background: rgb(107 60 45 / 0.38);
+  filter: blur(10px);
+}
+
+.couple img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sunburst {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 46vh 62vh at 50% 52%,
+    #fff6df,
+    rgb(255 226 170 / 0.6) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-phase="opening"] .sunburst {
+  animation: sunburst 2.3s ease-in-out;
+}
+
+@keyframes sunburst {
+  55% {
+    opacity: 0.95;
+  }
+}
+
+.sky {
+  position: absolute;
+  top: var(--sky-top);
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  font-size: var(--line);
+  line-height: 1.35;
+}
+
+.sky > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.9s ease 0s,
+    visibility 0s 0.9s;
+}
+
+.sky > [aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sky > [aria-hidden="false"] {
+  visibility: visible;
+  transition-delay: 0.9s, 0s;
+}
+
+.sky-names p {
+  max-width: 13em;
+  margin-inline: auto;
+}
+
+.sky-names h1,
+.sky-day {
+  font: 400 var(--name) / 0.95 var(--script);
+}
+
+.sky-names h1 {
+  margin-top: 0.12em;
+}
+
+.sky-weekday {
+  font-size: 1.25em;
+}
+
+.sky-day {
+  margin: 0.06em 0 0.14em;
+}
+
+.dusk {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(143 69 82 / 0.72), var(--lacquer) 88%);
+  pointer-events: none;
+}
+
+.open-button,
+.scroll-cue {
+  position: absolute;
+  bottom: max(2.6svh, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50%;
+  white-space: nowrap;
+}
+
+.open-button {
+  background: var(--wine);
+  color: var(--marble);
+}
+
+.open-button:hover {
+  background: #7f3346;
+}
+
+.scroll-cue {
+  display: grid;
+  justify-items: center;
+  font-size: 1.125rem;
+}
+
+.scroll-cue svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  animation: nudge 2s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  50% {
+    translate: 0 5px;
+  }
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--blush);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 1.2s,
+    visibility 0s 1.2s;
+}
+
+[data-phase="loading"] .curtain {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Phones and other tall screens use the tall painting. */
+@media (max-aspect-ratio: 68/100) {
+  .palace {
+    --ar: 0.5647;
+    --zoom: 1;
+    --couple-h: min(45svh, 104vw);
+    --couple-b: 11svh;
+    --sky-top: 18.5svh;
+    --name: min(8.4svh, 16.5vw);
+    --line: clamp(1.0625rem, 2.5svh, 1.375rem);
+  }
+
+  /* Two short lines, to sit inside the narrow top of the arch. */
+  .sky-names p {
+    max-width: 9.5em;
+  }
+
+  .doors {
+    top: 48%;
+    left: 14.9%;
+    width: 70.4%;
+    height: 33.6%;
+  }
+}
+
+/* Petals */
+
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petals i {
+  position: absolute;
+  top: -5vh;
+  width: var(--size);
+  height: calc(var(--size) * 1.35);
+  border-radius: 85% 12% 80% 20%;
+  background: linear-gradient(140deg, #f7d3cb, #d98f94);
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  30% {
+    transform: translate3d(var(--drift), 33vh, 0) rotate3d(1, 1, 0.4, 170deg);
+  }
+  65% {
+    transform: translate3d(calc(var(--drift) * -0.6), 72vh, 0) rotate3d(0.4, 1, 1, 330deg);
+  }
+  to {
+    transform: translate3d(calc(var(--drift) * 0.5), 112vh, 0) rotate3d(1, 0.6, 1, 520deg);
+  }
+}
+
+/* Families, at dusk */
+
+.families {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+  padding: clamp(4rem, 9vw, 7rem) 1.5rem clamp(6rem, 12vw, 10rem);
+  background: linear-gradient(var(--lacquer), #6a3350 62%, var(--plum));
+  text-align: center;
+}
+
+.bismillah {
+  color: var(--gold);
+  font: 400 clamp(1.9rem, 5vw, 3.25rem) / 1.8 var(--arabic);
+}
+
+.families-lead {
+  max-width: 24em;
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.couple-names {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  width: min(100%, 84rem);
+}
+
+.couple-names h2,
+.ampersand {
+  font: 400 clamp(2.5rem, 5.2vw, 5.5rem) / 1.2 var(--script);
+  white-space: nowrap;
+}
+
+.couple-names p {
+  margin-top: 0.4rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.ampersand {
+  color: var(--gold);
+}
+
+.ayah {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ayah p {
+  font: 400 clamp(1.5rem, 3.4vw, 2.125rem) / 1.9 var(--arabic);
+}
+
+.ayah figcaption {
+  color: var(--gold);
+  font-size: 1.125rem;
+}
+
+/* Lanterns, at night */
+
+.evening {
+  padding: 0 1.5rem clamp(5rem, 10vw, 8rem);
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 27% 42%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, #fbe3b8, transparent),
+    radial-gradient(1px 1px at 61% 33%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 16%, #fff, transparent),
+    radial-gradient(1px 1px at 91% 47%, #fbe3b8, transparent),
+    linear-gradient(var(--plum), #2c1836 60%, #331b3a);
+  background-size:
+    460px 520px,
+    380px 460px,
+    520px 600px,
+    410px 380px,
+    600px 540px,
+    470px 430px,
+    auto;
+}
+
+.lanterns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: min(100%, 72rem);
+  margin-inline: auto;
+}
+
+.lantern {
+  --chain: 0px;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+}
+
+.lantern:nth-child(2) {
+  --chain: 110px;
+}
+
+.lantern-hang {
+  position: relative;
+  width: 124px;
+  padding-top: var(--chain);
+}
+
+/* Carries the painted chain up to the top of the night sky. */
+.lantern-hang::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: calc(var(--chain) + 6px);
+  background: #86673a;
+}
+
+.lantern-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lantern-hang > .lantern-body {
+  filter: brightness(0.42) saturate(0.55);
+}
+
+.lantern-flame {
+  position: absolute;
+  inset: var(--chain) 0 0;
+}
+
+.lantern-glow {
+  position: absolute;
+  inset: auto -110% -14%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 196 104 / 0.5), rgb(255 176 90 / 0.14) 42%, transparent 68%);
+}
+
+.lantern-copy {
+  position: relative;
+  margin-top: 1.75rem;
+}
+
+.lantern-label {
+  color: var(--gold);
+}
+
+.lantern-copy h2 {
+  margin: 0.1rem 0 0.35rem;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.lantern-copy a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--gold);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+.countdown {
+  margin-top: clamp(5rem, 10vw, 8rem);
+  text-align: center;
+}
+
+.countdown-title {
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  text-align: center;
+}
+
+.countdown dl {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.1rem, 5vw, 4rem);
+  margin-top: 1.25rem;
+}
+
+.countdown dl > div {
+  min-width: 3.4rem;
+}
+
+.countdown dd {
+  color: var(--gold);
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Closing */
+
+.closing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 92svh;
+  padding: 5rem 1.5rem clamp(15rem, 26vw, 20rem);
+  overflow: hidden;
+  background: linear-gradient(#331b3a, #5a2a49 62%, var(--lacquer));
+  text-align: center;
+}
+
+.closing-copy {
+  position: relative;
+  z-index: 6;
+}
+
+.closing h2 {
+  max-width: 17em;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.closing-names {
+  margin: 1.5rem 0 2.25rem;
+  color: var(--gold);
+  font: 400 clamp(2.5rem, 7vw, 5.25rem) / 1.2 var(--script);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.calendar {
+  position: relative;
+}
+
+.calendar-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  z-index: 7;
+  width: 15rem;
+  padding: 0.5rem;
+  border-radius: 18px;
+  background: var(--marble);
+  color: var(--wine);
+  translate: -50%;
+}
+
+.calendar-menu a {
+  display: block;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.calendar-menu a:hover {
+  background: #f3d9c9;
+}
+
+.roses {
+  position: absolute;
+  bottom: -1.5rem;
+  width: clamp(190px, 27vw, 400px);
+  height: auto;
+}
+
+.roses-left {
+  left: -1.5rem;
+}
+
+.roses-right {
+  right: -1.5rem;
+  scale: -1 1;
+}
+
+/* Music */
+
+.music {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--marble);
+  color: var(--wine);
+  cursor: pointer;
+}
+
+.music svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 720px) {
+  .couple-names {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .couple-names h2,
+  .ampersand {
+    font-size: min(14vw, 5rem);
+  }
+
+  .lanterns {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100%, 24rem);
+  }
+
+  .lantern,
+  .lantern:nth-child(2) {
+    --chain: 0px;
+    grid-template-columns: 92px 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .lantern-hang {
+    width: 92px;
+  }
+
+  .lantern-copy {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals {
+    display: none;
+  }
+
+  .scroll-cue svg,
+  [data-phase="opening"] .sunburst {
+    animation: none;
+  }
+}

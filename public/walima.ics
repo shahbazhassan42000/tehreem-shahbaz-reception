@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shahbaz and Tehreem//Walima//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:walima-20270321@shahbaz-tehreem
+DTSTAMP:20261231T000000Z
+DTSTART:20270321T120000Z
+DTEND:20270321T170000Z
+SUMMARY:Walima of Shahbaz & Tehreem Fatima
+LOCATION:Grand Palace Marquee\, Taragarh\, Shahdara Town\, Lahore
+GEO:31.6146468;74.2715884
+DESCRIPTION:You are warmly invited to the walima of Shahbaz and Tehreem
+  Fatima.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Walima of Shahbaz & Tehreem tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
