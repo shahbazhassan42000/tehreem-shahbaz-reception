@@ -11,7 +11,7 @@ export function Gate() {
   );
 }
 
-export function PadlockAndPlaque() {
+export function PadlockAndPlaque({ onUnlock }: { onUnlock: () => void }) {
   return (
     <div className="gate-front">
       <div className="plaque">
@@ -21,15 +21,16 @@ export function PadlockAndPlaque() {
         </p>
         <Countdown />
       </div>
-      <Padlock />
+      <Padlock onUnlock={onUnlock} />
     </div>
   );
 }
 
-/** The key slides into the keyhole at (160, 168), turns, and the shackle springs open. */
-function Padlock() {
+/** The key slides into the keyhole at (160, 168), turns, and the shackle springs open.
+    A shortcut for pointers only: keyboards and screen readers use the "Open invitation" button. */
+function Padlock({ onUnlock }: { onUnlock: () => void }) {
   return (
-    <svg className="padlock" viewBox="0 0 320 250" aria-hidden="true">
+    <svg className="padlock" viewBox="0 0 320 250" aria-hidden="true" onClick={onUnlock}>
       <defs>
         <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f6dfa0" />

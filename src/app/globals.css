@@ -245,6 +245,10 @@ a {
   translate: -50%;
 }
 
+[data-phase="closed"] .padlock {
+  cursor: pointer;
+}
+
 .key-turn {
   transform-origin: 160px 168px;
 }
@@ -315,7 +319,7 @@ a {
   bottom: var(--couple-b);
   left: 50%;
   height: var(--couple-h);
-  aspect-ratio: 1100 / 1635;
+  aspect-ratio: 1319 / 1882;
   translate: -50%;
   transform-origin: 50% 100%;
 }
