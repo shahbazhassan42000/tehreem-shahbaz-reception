@@ -49,7 +49,7 @@ export function Palace({ onOpen, onOpened }: { onOpen: () => void; onOpened: () 
     };
   }, []);
 
-  // Scrolling walks the guest through the arch while the sun goes down.
+  // Scrolling walks the guest through the arch and into a pink and beige mist.
   // Mapper functions, not plain ranges: motion hands plain opacity ranges to a separate
   // native scroll timeline, which can disagree with the measured scroll.
   const { scrollYProgress: p } = useScroll({ target: section, offset: ["start start", "end end"] });
@@ -58,7 +58,7 @@ export function Palace({ onOpen, onOpened }: { onOpen: () => void; onOpened: () 
   const coupleY = useTransform(p, transform([0, ARRIVED], ["0%", still ? "0%" : "9%"]));
   const skyOpacity = useTransform(p, transform([0.05, 0.28], [1, 0]));
   const cueOpacity = useTransform(p, transform([0, 0.06], [1, 0]));
-  const dusk = useTransform(p, transform([0.16, ARRIVED - 0.02], [0, 1]));
+  const mist = useTransform(p, transform([0.16, ARRIVED - 0.02], [0, 1]));
   useMotionValueEvent(p, "change", (v) => setArrived(v >= ARRIVED - 0.02));
 
   const opening = phase === "opening" || phase === "open";
@@ -101,11 +101,11 @@ export function Palace({ onOpen, onOpened }: { onOpen: () => void; onOpened: () 
           <div className="couple-walk">
             <Image
               ref={couple}
-              src="/images/couple-painted.webp"
+              src="/images/bride-and-groom.webp"
               alt="Painting of the couple: the bride in a pink hijab and niqab and a mint gown, holding roses; the groom in a navy three-piece suit with a pink tie"
-              width={1319}
-              height={1882}
-              sizes="(max-aspect-ratio: 68/100) 70vw, 34vh"
+              width={1480}
+              height={1835}
+              sizes="(max-aspect-ratio: 68/100) 70vw, 44vh"
               loading="eager"
             />
           </div>
@@ -134,7 +134,7 @@ export function Palace({ onOpen, onOpened }: { onOpen: () => void; onOpened: () 
 
         {phase !== "open" && <PadlockAndPlaque onUnlock={open} />}
 
-        <motion.div className="dusk" style={{ opacity: dusk }} aria-hidden="true" />
+        <motion.div className="mist" style={{ opacity: mist }} aria-hidden="true" />
         <Story told={arrived} />
 
         {!opening && (

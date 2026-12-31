@@ -12,6 +12,10 @@ export const invite = {
     mapsUrl:
       "https://www.google.com/maps/place/Grand+Palace+Marquee/@31.6146468,74.2715884,16z/data=!4m6!3m5!1s0x39191c4eb414ab73:0x6b7ee550fa3fd77c!8m2!3d31.6146468!4d74.2715884!16s%2Fg%2F11dymd3m86",
   },
+  contacts: [
+    { name: "Hassan Din", phone: "0301-4239623", tel: "+923014239623" },
+    { name: "Mohib Hafeez", phone: "0322-5200062", tel: "+923225200062" },
+  ],
 } as const;
 
 /** 5 pm to 10 pm, Lahore time. */

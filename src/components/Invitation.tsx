@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 import { invite } from "@/lib/invite";
+import { spreadPetals } from "@/lib/spread-petals";
 import { AddToCalendar } from "./AddToCalendar";
 import { Lanterns } from "./Lanterns";
 import { Palace } from "./Palace";
@@ -14,6 +15,7 @@ export function Invitation() {
   const [opened, setOpened] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
+  const burst = useRef<HTMLDivElement>(null);
 
   // The page stays still behind the doors until the guest opens them.
   useEffect(() => {
@@ -56,8 +58,21 @@ export function Invitation() {
 
   const toggle = () => (playing ? audio.current?.pause() : play());
 
+  // Every tap, anywhere, scatters petals. Scrolling is not a click, so it stays quiet.
+  const scatter = (e: MouseEvent<HTMLElement>) => {
+    if (!burst.current) return;
+    let { clientX: x, clientY: y } = e;
+    if (e.detail === 0) {
+      // Pressed from the keyboard: there is no pointer, so start from the button itself.
+      const box = (e.target as Element).getBoundingClientRect();
+      x = box.left + box.width / 2;
+      y = box.top + box.height / 2;
+    }
+    spreadPetals(burst.current, x, y);
+  };
+
   return (
-    <main>
+    <main onClick={scatter}>
       <audio
         ref={audio}
         src="/audio/walima.mp3"
@@ -69,6 +84,7 @@ export function Invitation() {
 
       <Palace onOpen={play} onOpened={() => setOpened(true)} />
       <Petals />
+      <div ref={burst} className="petal-burst" aria-hidden="true" />
 
       {/* Out of reach of the keyboard until the doors open. */}
       <div inert={!opened}>
@@ -90,6 +106,18 @@ export function Invitation() {
                 Get directions
               </a>
             </div>
+            <address className="contacts">
+              <h3>For any questions, please call</h3>
+              <ul>
+                {invite.contacts.map(({ name, phone, tel }) => (
+                  <li key={tel}>
+                    <a href={`tel:${tel}`}>
+                      <span>{name}</span> {phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </address>
           </div>
         </section>
       </div>

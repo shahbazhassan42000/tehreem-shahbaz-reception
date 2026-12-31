@@ -1,6 +1,6 @@
 import { invite } from "@/lib/invite";
 
-/** Stays put over the night-fall and appears line by line once the walk-in is complete. */
+/** Stays put over the mist and appears line by line once the walk-in is complete. */
 export function Story({ told }: { told: boolean }) {
   return (
     <div className="story" data-told={told}>
