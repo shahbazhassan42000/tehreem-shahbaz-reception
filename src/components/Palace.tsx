@@ -101,10 +101,10 @@ export function Palace({ onOpen, onOpened }: { onOpen: () => void; onOpened: () 
           <div className="couple-walk">
             <Image
               ref={couple}
-              src="/images/bride-groom.webp"
-              alt="Painting of the couple: the bride in a pink hijab, black niqab and mint gown holding roses, the groom in an ivory sherwani"
+              src="/images/couple-navy.webp"
+              alt="Painting of the couple: the bride in a pink hijab and niqab and a mint gown, holding roses; the groom in a navy three-piece suit with a pink tie"
               width={1100}
-              height={1621}
+              height={1635}
               sizes="(max-aspect-ratio: 68/100) 70vw, 34vh"
               loading="eager"
             />

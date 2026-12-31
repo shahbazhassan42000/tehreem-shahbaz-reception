@@ -315,7 +315,7 @@ a {
   bottom: var(--couple-b);
   left: 50%;
   height: var(--couple-h);
-  aspect-ratio: 1100 / 1621;
+  aspect-ratio: 1100 / 1635;
   translate: -50%;
   transform-origin: 50% 100%;
 }
